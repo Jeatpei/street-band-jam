@@ -1,0 +1,17 @@
+{
+  "name": "街頭 Live 樂團和弦即興機：寫歌編曲 × 四人樂團即時伴奏",
+  "short_name": "街頭樂團即興機",
+  "description": "木吉他、貝斯、爵士鼓、電鋼琴四人街頭 Live 樂團！點和弦即時轉調換律動、支援副歌爆發與鼓手過門、防彈錯音階主旋律鍵盤與一鍵錄製伴奏。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111226",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "./assets/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

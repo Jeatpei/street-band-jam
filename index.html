@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>街頭 Live 樂團和弦即興機：四人樂團即時伴奏</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/icon.jpg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-stack">
+      <div class="hud-top">
+        <div class="brand">
+          <img src="./assets/icon.jpg" alt="街頭樂團即興機" class="brand-icon" />
+          <div>
+            <h1>街頭 Live 樂團和弦即興機</h1>
+            <p class="subtitle">木吉他 × 貝斯 × 爵士鼓 × 電鋼琴 • 寫歌即興伴奏神器</p>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-play" class="hud-btn play-main-btn" type="button">▶ 開演！樂團上台</button>
+          <button id="btn-fill" class="hud-btn fill-btn" type="button" title="讓鼓手立刻打出帥氣過門！">🥁 鼓手過門</button>
+          <button id="btn-rec-audio" class="hud-btn rec-btn" type="button" title="錄製伴奏音檔，可直接丟進 MV 工作室！">🔴 錄製伴奏</button>
+        </div>
+      </div>
+
+      <!-- 6 Iconic Songwriting Progression Presets -->
+      <div id="progression-bar" class="progression-bar" aria-label="熱門和弦進行範本"></div>
+    </header>
+
+    <main class="band-grid">
+      <!-- Left: Animated Live Band Stage + Chord Progression Sequencer + Lead Melody Keys -->
+      <section class="stage-panel">
+        <!-- Animated Harbor Stage Canvas -->
+        <div class="canvas-wrap">
+          <canvas id="stage-canvas" width="600" height="310" aria-label="海港街頭四人樂團舞台"></canvas>
+        </div>
+
+        <!-- Active Progression Bar Timeline (click any bar to jump or edit!) -->
+        <div class="seq-box">
+          <div class="seq-head">
+            <span id="prog-desc" class="prog-desc">點擊和弦格可直接切換，或按下方即興和弦鍵即時插播！</span>
+          </div>
+          <div id="bar-slots" class="bar-slots"></div>
+        </div>
+
+        <!-- Scale-Locked Lead Melody Keyboard (0 wrong notes!) -->
+        <div class="melody-box">
+          <div class="melody-head">
+            <h3>🎹 零失誤主旋律即興鍵盤（自動鎖定目前調性音階，鍵盤 1–8 也能彈！）</h3>
+          </div>
+          <div id="lead-keys" class="lead-keys"></div>
+        </div>
+      </section>
+
+      <!-- Right: Band Arrangement Mixer (Key, BPM, Groove, Section Dynamics & Live Chord Pads) -->
+      <aside class="mixer-panel">
+        <!-- Key & BPM -->
+        <div class="ctrl-card">
+          <div class="ctrl-row">
+            <span class="ctrl-label">🎼 轉調 (Key)</span>
+            <div id="key-pills" class="key-pills"></div>
+          </div>
+          <div class="bpm-row">
+            <span class="ctrl-label">⏱ 速度 <strong id="bpm-val">88 BPM</strong></span>
+            <input id="bpm-slider" type="range" min="70" max="148" value="88" aria-label="速度 BPM" />
+          </div>
+        </div>
+
+        <!-- Groove Style & Dynamic Section -->
+        <div class="ctrl-card">
+          <span class="ctrl-label">🎵 編曲律動風格</span>
+          <div id="groove-grid" class="seg-grid-2"></div>
+
+          <span class="ctrl-label" style="margin-top:6px;">🔥 段落張力（即時切換）</span>
+          <div id="section-grid" class="seg-grid-3">
+            <button class="sec-btn" data-sec="verse" type="button">🌙 主歌輕柔</button>
+            <button class="sec-btn active" data-sec="pre" type="button">🌤️ 橋段堆疊</button>
+            <button class="sec-btn" data-sec="chorus" type="button">🔥 副歌全開</button>
+          </div>
+        </div>
+
+        <!-- 4-Musician Live Mixer -->
+        <div class="ctrl-card">
+          <span class="ctrl-label">🎚️ 樂手即時開關（Mute / On）</span>
+          <div id="mixer-grid" class="mixer-grid">
+            <button class="mix-btn on" data-inst="guitar" type="button">🎸 木吉他<small>ON</small></button>
+            <button class="mix-btn on" data-inst="bass" type="button">🎸 貝斯手<small>ON</small></button>
+            <button class="mix-btn on" data-inst="drums" type="button">🥁 爵士鼓<small>ON</small></button>
+            <button class="mix-btn on" data-inst="keys" type="button">🎹 電鋼琴<small>ON</small></button>
+          </div>
+        </div>
+
+        <!-- Live Chord Override Pad (tap any chord to jam freely!) -->
+        <div class="ctrl-card">
+          <div class="pad-head">
+            <span class="ctrl-label">🎛️ 自由點按和弦盤（點擊立即演奏／覆蓋目前小節）</span>
+          </div>
+          <div id="chord-pads" class="chord-pads"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
